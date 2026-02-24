@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PJ 36 - Invoice Generator</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #2c3e50, #4ca1af);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: white;
+        }
+
+        .invoice {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 15px;
+            width: 500px;
+            backdrop-filter: blur(10px);
+        }
+
+        h1 {
+            font-size: 18px;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 15px;
+        }
+
+        th,
+        td {
+            padding: 6px;
+            text-align: center;
+        }
+
+        input {
+            width: 90%;
+            padding: 5px;
+            border-radius: 4px;
+            border: none;
+        }
+
+        button {
+            padding: 6px 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 3px 0;
+        }
+
+        .totals {
+            text-align: right;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="invoice">
+        <h1>36. Create a Dynamic Invoice Generator with Total + Tax Calculation</h1>
+
+        <table id="invoiceTable">
+            <thead>
+                <tr>
+                    <th>Item</th>
+                    <th>Price (₹)</th>
+                    <th>Qty</th>
+                    <th>Total (₹)</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+
+        <button onclick="addRow()">Add Item</button>
+
+        <div class="totals">
+            Subtotal: ₹<span id="subtotal">0</span><br>
+            Tax (10%): ₹<span id="tax">0</span><br>
+            Grand Total: ₹<span id="grandTotal">0</span>
+        </div>
+    </div>
+
+    <script>
+        const tbody = document.querySelector("#invoiceTable tbody");
+        const subtotalEl = document.getElementById("subtotal");
+        const taxEl = document.getElementById("tax");
+        const grandTotalEl = document.getElementById("grandTotal");
+
+        function addRow() {
+            const row = document.createElement("tr");
+
+            row.innerHTML = `
+            <td><input type="text" placeholder="Item name"></td>
+            <td><input type="number" value="0" min="0"></td>
+            <td><input type="number" value="1" min="1"></td>
+            <td class="rowTotal">0</td>
+            <td><button onclick="removeRow(this)">X</button></td>
+        `;
+
+            tbody.appendChild(row);
+
+            row.querySelectorAll("input").forEach(input => {
+                input.addEventListener("input", updateTotals);
+            });
+        }
+
+        function removeRow(btn) {
+            btn.parentElement.parentElement.remove();
+            updateTotals();
+        }
+
+        function updateTotals() {
+            let subtotal = 0;
+
+            document.querySelectorAll("#invoiceTable tbody tr").forEach(row => {
+                const price = parseFloat(row.children[1].querySelector("input").value) || 0;
+                const qty = parseFloat(row.children[2].querySelector("input").value) || 0;
+                const total = price * qty;
+                row.querySelector(".rowTotal").textContent = total.toFixed(2);
+                subtotal += total;
+            });
+
+            const tax = subtotal * 0.10;
+            const grandTotal = subtotal + tax;
+
+            subtotalEl.textContent = subtotal.toFixed(2);
+            taxEl.textContent = tax.toFixed(2);
+            grandTotalEl.textContent = grandTotal.toFixed(2);
+        }
+
+        // Add initial row
+        addRow();
+    </script>
+
+</body>
+
+</html>

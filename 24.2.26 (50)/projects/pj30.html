@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Page Transition Animation</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            overflow-x: hidden;
+        }
+
+        nav {
+            background: #222;
+            padding: 15px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .page {
+            position: absolute;
+            width: 100%;
+            min-height: 100vh;
+            padding: 50px;
+            box-sizing: border-box;
+            opacity: 0;
+            transform: translateX(50px);
+            transition: all 0.5s ease;
+            pointer-events: none;
+        }
+
+        .page.active {
+            opacity: 1;
+            transform: translateX(0);
+            pointer-events: auto;
+        }
+
+        #home { background: #f4f4f4; }
+        #about { background: #e3f2fd; }
+        #contact { background: #fff3cd; }
+
+        h1 {
+            margin-top: 60px;
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <a onclick="navigate('home')">Home</a>
+    <a onclick="navigate('about')">About</a>
+    <a onclick="navigate('contact')">Contact</a>
+</nav>
+
+<section id="home" class="page active">
+    <h1>Home Page</h1>
+    <p>Welcome to the home page.</p>
+</section>
+
+<section id="about" class="page">
+    <h1>About Page</h1>
+    <p>This is the about page.</p>
+</section>
+
+<section id="contact" class="page">
+    <h1>Contact Page</h1>
+    <p>Get in touch with us.</p>
+</section>
+
+<script>
+function navigate(pageId) {
+    const pages = document.querySelectorAll(".page");
+
+    pages.forEach(page => {
+        page.classList.remove("active");
+    });
+
+    const newPage = document.getElementById(pageId);
+    newPage.classList.add("active");
+}
+</script>
+
+</body>
+</html>

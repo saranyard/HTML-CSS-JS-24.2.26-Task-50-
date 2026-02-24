@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Markdown Preview</title>
+    <style>
+        textarea {
+            width: 45%;
+            height: 200px
+        }
+
+        #preview {
+            width: 45%;
+            border: 1px solid #ccc;
+            padding: 10px
+        }
+
+        .container {
+            display: flex;
+            gap: 20px
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>9. Build a live markdown previewer</h1>
+
+    <div class="container">
+        <textarea id="input" onkeyup="convert()"></textarea>
+        <div id="preview"></div>
+    </div>
+
+    <script>
+        function convert() {
+            let text = input.value;
+            text = text.replace(/# (.*)/g, "<h2>$1</h2>");
+            text = text.replace(/\*\*(.*)\*\*/g, "<b>$1</b>");
+            preview.innerHTML = text;
+        }
+    </script>
+
+</body>
+
+</html>

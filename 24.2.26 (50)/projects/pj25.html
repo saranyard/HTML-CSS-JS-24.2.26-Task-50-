@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Floating Chat</title>
+    <style>
+        body {
+            font-family: Arial;
+            height: 1500px
+        }
+
+        #chatBtn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #007bff;
+            color: white;
+            padding: 10px;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        #chatBox {
+            position: fixed;
+            bottom: 80px;
+            right: 20px;
+            width: 250px;
+            height: 300px;
+            background: white;
+            border: 1px solid #ccc;
+            display: none;
+            flex-direction: column;
+        }
+
+        #messages {
+            flex: 1;
+            overflow: auto;
+            padding: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>25. Build a floating chat widget UI</h1>
+
+    <div id="chatBtn" onclick="toggleChat()">💬</div>
+
+    <div id="chatBox">
+        <div id="messages"></div>
+        <input id="msg" placeholder="Type message..." onkeypress="send(event)">
+    </div>
+
+    <script>
+        function toggleChat() {
+            chatBox.style.display = chatBox.style.display === "flex" ? "none" : "flex";
+            chatBox.style.display = "flex";
+        }
+
+        function send(e) {
+            if (e.key === "Enter") {
+                messages.innerHTML += "<p>" + msg.value + "</p>";
+                msg.value = "";
+            }
+        }
+    </script>
+
+</body>
+
+</html>

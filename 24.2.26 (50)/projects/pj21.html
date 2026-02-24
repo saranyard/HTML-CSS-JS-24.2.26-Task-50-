@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Image Carousel</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            padding: 20px
+        }
+
+        img {
+            width: 400px;
+            height: 250px;
+            border-radius: 10px
+        }
+
+        button {
+            margin: 10px;
+            padding: 5px 10px
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>21. Build a custom image carousel with auto-slide + manual override</h1>
+
+    <img id="slider" src="https://picsum.photos/400/250?1">
+    <br>
+    <button onclick="prev()">Prev</button>
+    <button onclick="next()">Next</button>
+
+    <script>
+        const images = [
+            "https://picsum.photos/400/250?1",
+            "https://picsum.photos/400/250?2",
+            "https://picsum.photos/400/250?3"
+        ];
+
+        let index = 0;
+
+        function show() {
+            slider.src = images[index];
+        }
+
+        function next() {
+            index = (index + 1) % images.length;
+            show();
+        }
+
+        function prev() {
+            index = (index - 1 + images.length) % images.length;
+            show();
+        }
+
+        setInterval(next, 3000);
+    </script>
+
+</body>
+
+</html>

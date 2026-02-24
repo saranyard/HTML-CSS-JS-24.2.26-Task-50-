@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Persistent Cart</title>
+    <style>
+        body {
+            font-family: Arial;
+            padding: 20px
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>19. Build a cart system that saves data after page reload</h1>
+
+    <button onclick="addItem()">Add Item (₹100)</button>
+
+    <h3>Items: <span id="count">0</span></h3>
+    <h3>Total: ₹<span id="total">0</span></h3>
+
+    <script>
+        let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+        function addItem() {
+            cart.push(100);
+            localStorage.setItem("cart", JSON.stringify(cart));
+            display();
+        }
+
+        function display() {
+            count.innerText = cart.length;
+            total.innerText = cart.reduce((a, b) => a + b, 0);
+        }
+
+        display();
+    </script>
+
+</body>
+
+</html>

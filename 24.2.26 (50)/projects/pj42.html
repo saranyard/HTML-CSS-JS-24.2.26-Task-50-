@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PJ 42 - Admin Dashboard</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 220px;
+            background: #1e293b;
+            color: white;
+            transition: 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar.collapsed {
+            width: 70px;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            padding: 15px 0;
+            margin: 0;
+            background: #0f172a;
+        }
+
+        .menu {
+            flex: 1;
+            padding: 10px;
+        }
+
+        .menu div {
+            padding: 10px;
+            cursor: pointer;
+            border-radius: 6px;
+        }
+
+        .menu div:hover {
+            background: #334155;
+        }
+
+        .toggle-btn {
+            padding: 10px;
+            cursor: pointer;
+            background: #0f172a;
+            text-align: center;
+        }
+
+        /* Main Content */
+        .main {
+            flex: 1;
+            background: #f1f5f9;
+            padding: 20px;
+            overflow: auto;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1 style="display:none;">
+        42. Create a Responsive Admin Dashboard with Collapsible Sidebar
+    </h1>
+
+    <div class="sidebar" id="sidebar">
+        <h2>Admin</h2>
+        <div class="menu">
+            <div>Dashboard</div>
+            <div>Users</div>
+            <div>Orders</div>
+            <div>Settings</div>
+        </div>
+        <div class="toggle-btn" onclick="toggleSidebar()">☰</div>
+    </div>
+
+    <div class="main">
+        <h1>42. Create a Responsive Admin Dashboard with Collapsible Sidebar</h1>
+
+        <div class="cards">
+            <div class="card">
+                <h3>Total Users</h3>
+                <p>1,245</p>
+            </div>
+            <div class="card">
+                <h3>Total Sales</h3>
+                <p>₹ 89,000</p>
+            </div>
+            <div class="card">
+                <h3>Pending Orders</h3>
+                <p>23</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleSidebar() {
+            document.getElementById("sidebar").classList.toggle("collapsed");
+        }
+    </script>
+
+</body>
+
+</html>

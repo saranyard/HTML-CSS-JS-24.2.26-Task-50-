@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PJ 49 - Mini Chat UI</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #1f4037, #99f2c8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .chat-container {
+            width: 400px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        h1 {
+            text-align: center;
+            padding: 15px;
+            background: #111;
+            color: white;
+            font-size: 18px;
+            margin: 0;
+        }
+
+        .messages {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            background: #f1f5f9;
+        }
+
+        .message {
+            margin-bottom: 10px;
+            padding: 8px 12px;
+            border-radius: 15px;
+            max-width: 70%;
+            font-size: 14px;
+        }
+
+        .sent {
+            background: #4f46e5;
+            color: white;
+            margin-left: auto;
+        }
+
+        .received {
+            background: #e5e7eb;
+        }
+
+        .input-area {
+            display: flex;
+            padding: 10px;
+            border-top: 1px solid #ddd;
+        }
+
+        .input-area input {
+            flex: 1;
+            padding: 8px;
+            border-radius: 20px;
+            border: 1px solid #ccc;
+            outline: none;
+        }
+
+        .input-area button {
+            margin-left: 8px;
+            padding: 8px 12px;
+            border: none;
+            background: #4f46e5;
+            color: white;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+
+        .input-area button:hover {
+            background: #4338ca;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="chat-container">
+
+        <h1>49. Build a Mini Chat UI (Front-End Only Simulation)</h1>
+
+        <div class="messages" id="messages"></div>
+
+        <div class="input-area">
+            <input type="text" id="messageInput" placeholder="Type a message...">
+            <button onclick="sendMessage()">Send</button>
+        </div>
+
+    </div>
+
+    <script>
+        function sendMessage() {
+            const input = document.getElementById("messageInput");
+            const text = input.value.trim();
+            if (text === "") return;
+
+            addMessage(text, "sent");
+            input.value = "";
+
+            setTimeout(() => {
+                addMessage(getAutoReply(text), "received");
+            }, 1000);
+        }
+
+        function addMessage(text, type) {
+            const msgDiv = document.createElement("div");
+            msgDiv.classList.add("message", type);
+            msgDiv.innerText = text;
+
+            const messages = document.getElementById("messages");
+            messages.appendChild(msgDiv);
+            messages.scrollTop = messages.scrollHeight;
+        }
+
+        function getAutoReply(text) {
+            const replies = [
+                "That's interesting!",
+                "Tell me more 😊",
+                "I agree with you.",
+                "Nice!",
+                "Sounds good!",
+                "Okay 👍"
+            ];
+            return replies[Math.floor(Math.random() * replies.length)];
+        }
+
+        document.getElementById("messageInput").addEventListener("keypress", function (e) {
+            if (e.key === "Enter") {
+                sendMessage();
+            }
+        });
+    </script>
+
+</body>
+
+</html>

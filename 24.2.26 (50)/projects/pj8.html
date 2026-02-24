@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Custom Dropdown</title>
+    <style>
+        .dropdown {
+            width: 150px;
+            border: 1px solid #333;
+            padding: 10px;
+            cursor: pointer
+        }
+
+        .options {
+            display: none;
+            border: 1px solid #333
+        }
+
+        .options div {
+            padding: 5px
+        }
+
+        .options div:hover {
+            background: #ddd
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>8. Create a custom dropdown component</h1>
+
+    <div class="dropdown" onclick="toggle()">Select Option</div>
+    <div class="options" id="options">
+        <div onclick="choose('One')">One</div>
+        <div onclick="choose('Two')">Two</div>
+    </div>
+    <p id="result"></p>
+
+    <script>
+        function toggle() {
+            options.style.display = options.style.display === "block" ? "none" : "block";
+        }
+        function choose(val) {
+            result.innerText = "Selected: " + val;
+            options.style.display = "none";
+        }
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Notes App</title>
+    <style>
+        body {
+            font-family: Arial;
+            padding: 30px;
+            background: #f4f4f4;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        textarea, select, input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+        }
+
+        button {
+            padding: 10px;
+            width: 100%;
+            background: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .note {
+            background: #eee;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 5px;
+        }
+
+        .note small {
+            display: block;
+            margin-bottom: 5px;
+            color: gray;
+        }
+
+        .delete-btn {
+            background: red;
+            margin-top: 5px;
+        }
+
+        .top-controls {
+            display: flex;
+            gap: 10px;
+        }
+
+        .top-controls input,
+        .top-controls select {
+            flex: 1;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Notes App</h1>
+
+<div class="container">
+
+    <textarea id="noteInput" placeholder="Write your note..."></textarea>
+
+    <select id="category">
+        <option value="Work">Work</option>
+        <option value="Personal">Personal</option>
+        <option value="Study">Study</option>
+    </select>
+
+    <button onclick="addNote()">Add Note</button>
+
+    <hr>
+
+    <div class="top-controls">
+        <input type="text" id="searchInput" placeholder="Search notes..." oninput="renderNotes()">
+        
+        <select id="filterCategory" onchange="renderNotes()">
+            <option value="All">All</option>
+            <option value="Work">Work</option>
+            <option value="Personal">Personal</option>
+            <option value="Study">Study</option>
+        </select>
+    </div>
+
+    <div id="notesContainer"></div>
+
+</div>
+
+<script>
+let notes = JSON.parse(localStorage.getItem("notes")) || [];
+
+function saveNotes() {
+    localStorage.setItem("notes", JSON.stringify(notes));
+}
+
+function addNote() {
+    const text = document.getElementById("noteInput").value.trim();
+    const category = document.getElementById("category").value;
+
+    if (!text) return alert("Note cannot be empty!");
+
+    notes.push({
+        id: Date.now(),
+        text,
+        category
+    });
+
+    document.getElementById("noteInput").value = "";
+    saveNotes();
+    renderNotes();
+}
+
+function deleteNote(id) {
+    notes = notes.filter(note => note.id !== id);
+    saveNotes();
+    renderNotes();
+}
+
+function renderNotes() {
+    const container = document.getElementById("notesContainer");
+    const searchText = document.getElementById("searchInput").value.toLowerCase();
+    const filterCategory = document.getElementById("filterCategory").value;
+
+    container.innerHTML = "";
+
+    notes
+        .filter(note =>
+            note.text.toLowerCase().includes(searchText) &&
+            (filterCategory === "All" || note.category === filterCategory)
+        )
+        .forEach(note => {
+            const div = document.createElement("div");
+            div.className = "note";
+
+            div.innerHTML = `
+                <small>${note.category}</small>
+                <div>${note.text}</div>
+                <button class="delete-btn" onclick="deleteNote(${note.id})">Delete</button>
+            `;
+
+            container.appendChild(div);
+        });
+}
+
+renderNotes();
+</script>
+
+</body>
+</html>

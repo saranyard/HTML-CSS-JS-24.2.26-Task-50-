@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PJ 38 - Product Comparison</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            width: 700px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+
+        select,
+        button {
+            padding: 6px 10px;
+            border-radius: 5px;
+            border: none;
+            margin: 5px;
+            cursor: pointer;
+        }
+
+        table {
+            width: 100%;
+            margin-top: 15px;
+            border-collapse: collapse;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        th,
+        td {
+            padding: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .remove-btn {
+            background: red;
+            color: white;
+            border: none;
+            padding: 4px 8px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>38. Create a Product Comparison Feature</h1>
+
+        <select id="productSelect">
+            <option value="">Select Product</option>
+            <option value="Laptop A">Laptop A</option>
+            <option value="Laptop B">Laptop B</option>
+            <option value="Laptop C">Laptop C</option>
+        </select>
+        <button onclick="addProduct()">Add to Compare</button>
+
+        <table id="compareTable">
+            <thead>
+                <tr>
+                    <th>Feature</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Price</td>
+                </tr>
+                <tr>
+                    <td>RAM</td>
+                </tr>
+                <tr>
+                    <td>Storage</td>
+                </tr>
+                <tr>
+                    <td>Processor</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        const products = {
+            "Laptop A": { price: "₹50,000", ram: "8GB", storage: "512GB SSD", processor: "i5" },
+            "Laptop B": { price: "₹65,000", ram: "16GB", storage: "1TB SSD", processor: "i7" },
+            "Laptop C": { price: "₹45,000", ram: "8GB", storage: "256GB SSD", processor: "Ryzen 5" }
+        };
+
+        const table = document.getElementById("compareTable");
+        const select = document.getElementById("productSelect");
+
+        function addProduct() {
+            const selected = select.value;
+            if (!selected || document.getElementById(selected)) return;
+
+            const data = products[selected];
+
+            const th = document.createElement("th");
+            th.id = selected;
+            th.innerHTML = `${selected} <br><button class="remove-btn" onclick="removeProduct('${selected}')">X</button>`;
+            table.querySelector("thead tr").appendChild(th);
+
+            const rows = table.querySelectorAll("tbody tr");
+            rows[0].innerHTML += `<td>${data.price}</td>`;
+            rows[1].innerHTML += `<td>${data.ram}</td>`;
+            rows[2].innerHTML += `<td>${data.storage}</td>`;
+            rows[3].innerHTML += `<td>${data.processor}</td>`;
+        }
+
+        function removeProduct(name) {
+            const index = [...table.querySelectorAll("thead th")].findIndex(th => th.id === name);
+            if (index === -1) return;
+
+            table.querySelectorAll("tr").forEach(row => {
+                row.deleteCell(index);
+            });
+        }
+    </script>
+
+</body>
+
+</html>

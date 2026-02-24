@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PJ 34 - Seat Booking UI</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #1c92d2, #f2fcfe);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+
+        .screen {
+            background: #444;
+            color: white;
+            padding: 10px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+
+        .seats {
+            display: grid;
+            grid-template-columns: repeat(8, 35px);
+            gap: 8px;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .seat {
+            width: 35px;
+            height: 35px;
+            background: #ccc;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .seat.selected {
+            background: #6feaf6;
+        }
+
+        .seat.booked {
+            background: #444;
+            cursor: not-allowed;
+        }
+
+        .summary {
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>34. Build a Seat Booking UI (Like Movie Booking)</h1>
+
+        <div class="screen">SCREEN</div>
+
+        <div class="seats" id="seats"></div>
+
+        <div class="summary">
+            Seats Selected: <span id="count">0</span> |
+            Total: ₹<span id="total">0</span>
+        </div>
+    </div>
+
+    <script>
+        const seatsContainer = document.getElementById("seats");
+        const countEl = document.getElementById("count");
+        const totalEl = document.getElementById("total");
+
+        const ticketPrice = 150;
+        const totalSeats = 40;
+        const bookedSeats = [3, 7, 12, 18, 25]; // pre-booked seats
+
+        let selectedSeats = [];
+
+        // Create seats dynamically
+        for (let i = 1; i <= totalSeats; i++) {
+            const seat = document.createElement("div");
+            seat.classList.add("seat");
+
+            if (bookedSeats.includes(i)) {
+                seat.classList.add("booked");
+            }
+
+            seat.dataset.index = i;
+            seatsContainer.appendChild(seat);
+        }
+
+        seatsContainer.addEventListener("click", (e) => {
+            if (e.target.classList.contains("seat") &&
+                !e.target.classList.contains("booked")) {
+
+                const seatIndex = e.target.dataset.index;
+
+                e.target.classList.toggle("selected");
+
+                if (selectedSeats.includes(seatIndex)) {
+                    selectedSeats = selectedSeats.filter(id => id !== seatIndex);
+                } else {
+                    selectedSeats.push(seatIndex);
+                }
+
+                updateSummary();
+            }
+        });
+
+        function updateSummary() {
+            countEl.textContent = selectedSeats.length;
+            totalEl.textContent = selectedSeats.length * ticketPrice;
+        }
+    </script>
+
+</body>
+
+</html>

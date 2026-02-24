@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PJ 31 - Mini Weather UI</title>
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #2193b0, #6dd5ed);
+            color: white;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+            font-size: 22px;
+            text-align: center;
+        }
+
+        .weather-card {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            width: 280px;
+            backdrop-filter: blur(10px);
+        }
+
+        .city {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .temp {
+            font-size: 40px;
+            margin: 10px 0;
+        }
+
+        .condition {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .details {
+            font-size: 14px;
+            margin-top: 10px;
+        }
+
+        select {
+            margin-top: 20px;
+            padding: 8px;
+            border-radius: 6px;
+            border: none;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>31. Build a Mini Weather UI (Use Dummy JSON Data)</h1>
+
+    <div class="weather-card">
+        <div class="city" id="city"></div>
+        <div class="temp" id="temp"></div>
+        <div class="condition" id="condition"></div>
+        <div class="details" id="details"></div>
+    </div>
+
+    <select id="citySelect">
+        <option value="madurai">Madurai</option>
+        <option value="chennai">Chennai</option>
+        <option value="bangalore">Bangalore</option>
+    </select>
+
+    <script>
+        const weatherData = {
+            madurai: {
+                city: "Madurai",
+                temperature: "34°C",
+                condition: "Sunny ☀️",
+                humidity: "Humidity: 55%",
+                wind: "Wind: 12 km/h"
+            },
+            chennai: {
+                city: "Chennai",
+                temperature: "31°C",
+                condition: "Cloudy ☁️",
+                humidity: "Humidity: 65%",
+                wind: "Wind: 18 km/h"
+            },
+            bangalore: {
+                city: "Bangalore",
+                temperature: "26°C",
+                condition: "Rainy 🌧️",
+                humidity: "Humidity: 72%",
+                wind: "Wind: 10 km/h"
+            }
+        };
+
+        const cityEl = document.getElementById("city");
+        const tempEl = document.getElementById("temp");
+        const conditionEl = document.getElementById("condition");
+        const detailsEl = document.getElementById("details");
+        const citySelect = document.getElementById("citySelect");
+
+        function updateWeather(cityKey) {
+            const data = weatherData[cityKey];
+            cityEl.textContent = data.city;
+            tempEl.textContent = data.temperature;
+            conditionEl.textContent = data.condition;
+            detailsEl.innerHTML = `${data.humidity} <br> ${data.wind}`;
+        }
+
+        citySelect.addEventListener("change", () => {
+            updateWeather(citySelect.value);
+        });
+
+        // Default load
+        updateWeather("madurai");
+    </script>
+
+</body>
+
+</html>

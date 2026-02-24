@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Scroll Progress</title>
+    <style>
+        body {
+            height: 2000px;
+            font-family: Arial
+        }
+
+        #progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 5px;
+            background: green;
+            width: 0%;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>22. Create a scroll progress indicator at top of page</h1>
+
+    <div id="progress"></div>
+
+    <script>
+        window.onscroll = function () {
+            let scrollTop = document.documentElement.scrollTop;
+            let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            let percent = (scrollTop / height) * 100;
+            progress.style.width = percent + "%";
+        };
+    </script>
+
+</body>
+
+</html>

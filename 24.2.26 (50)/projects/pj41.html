@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PJ 41 - Mini Trello Board</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #1f4037, #99f2c8);
+            min-height: 100vh;
+            padding: 20px;
+            color: white;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .board {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .column {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            width: 280px;
+            border-radius: 10px;
+        }
+
+        .column h2 {
+            text-align: center;
+        }
+
+        .task {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 8px;
+            border-radius: 6px;
+            margin-bottom: 8px;
+            cursor: grab;
+        }
+
+        .task-buttons {
+            margin-top: 6px;
+        }
+
+        .task-buttons button {
+            margin-right: 5px;
+            border: none;
+            border-radius: 4px;
+            padding: 4px 8px;
+            cursor: pointer;
+        }
+
+        .add-task {
+            width: 100%;
+            padding: 6px;
+            margin-top: 8px;
+            border: none;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>41. Build a Mini Trello-like Task Board with Task Edit + Delete</h1>
+
+    <div class="board">
+
+        <div class="column" data-status="todo">
+            <h2>To Do</h2>
+            <div class="task-list"></div>
+            <button class="add-task">+ Add Task</button>
+        </div>
+
+        <div class="column" data-status="inprogress">
+            <h2>In Progress</h2>
+            <div class="task-list"></div>
+            <button class="add-task">+ Add Task</button>
+        </div>
+
+        <div class="column" data-status="done">
+            <h2>Done</h2>
+            <div class="task-list"></div>
+            <button class="add-task">+ Add Task</button>
+        </div>
+
+    </div>
+
+    <script>
+        const columns = document.querySelectorAll(".column");
+
+        columns.forEach(column => {
+            const addBtn = column.querySelector(".add-task");
+            const list = column.querySelector(".task-list");
+
+            addBtn.addEventListener("click", () => {
+                const text = prompt("Enter task:");
+                if (!text) return;
+
+                const task = createTask(text);
+                list.appendChild(task);
+            });
+        });
+
+        function createTask(text) {
+            const task = document.createElement("div");
+            task.className = "task";
+            task.draggable = true;
+            task.innerHTML = `
+        <div class="task-text">${text}</div>
+        <div class="task-buttons">
+            <button onclick="editTask(this)">Edit</button>
+            <button onclick="deleteTask(this)">Delete</button>
+        </div>
+    `;
+
+            task.addEventListener("dragstart", () => {
+                task.classList.add("dragging");
+            });
+
+            task.addEventListener("dragend", () => {
+                task.classList.remove("dragging");
+            });
+
+            return task;
+        }
+
+        function editTask(btn) {
+            const task = btn.closest(".task");
+            const textDiv = task.querySelector(".task-text");
+            const updated = prompt("Edit task:", textDiv.textContent);
+            if (updated) textDiv.textContent = updated;
+        }
+
+        function deleteTask(btn) {
+            btn.closest(".task").remove();
+        }
+
+        columns.forEach(column => {
+            column.addEventListener("dragover", (e) => {
+                e.preventDefault();
+                const dragging = document.querySelector(".dragging");
+                column.querySelector(".task-list").appendChild(dragging);
+            });
+        });
+    </script>
+
+</body>
+
+</html>

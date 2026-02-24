@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Contact Manager</title>
+    <style>
+        body {
+            font-family: Arial;
+            padding: 30px;
+            background: #f4f4f4;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 10px;
+        }
+
+        button {
+            padding: 8px;
+            margin-right: 5px;
+            cursor: pointer;
+            border: none;
+            color: white;
+        }
+
+        .add-btn { background: #007bff; }
+        .edit-btn { background: orange; }
+        .delete-btn { background: red; }
+
+        .contact {
+            background: #eee;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 5px;
+        }
+
+        .actions {
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Contact Manager</h1>
+
+<div class="container">
+
+    <input type="text" id="name" placeholder="Name">
+    <input type="text" id="phone" placeholder="Phone">
+    <input type="email" id="email" placeholder="Email">
+
+    <button class="add-btn" onclick="saveContact()">Save Contact</button>
+
+    <hr>
+
+    <input type="text" id="search" placeholder="Search contacts..." oninput="renderContacts()">
+
+    <div id="contactsList"></div>
+
+</div>
+
+<script>
+let contacts = JSON.parse(localStorage.getItem("contacts")) || [];
+let editId = null;
+
+function saveToStorage() {
+    localStorage.setItem("contacts", JSON.stringify(contacts));
+}
+
+function saveContact() {
+    const name = document.getElementById("name").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+    const email = document.getElementById("email").value.trim();
+
+    if (!name || !phone || !email) {
+        alert("All fields are required!");
+        return;
+    }
+
+    if (editId) {
+        contacts = contacts.map(contact =>
+            contact.id === editId ? { id: editId, name, phone, email } : contact
+        );
+        editId = null;
+    } else {
+        contacts.push({
+            id: Date.now(),
+            name,
+            phone,
+            email
+        });
+    }
+
+    document.getElementById("name").value = "";
+    document.getElementById("phone").value = "";
+    document.getElementById("email").value = "";
+
+    saveToStorage();
+    renderContacts();
+}
+
+function editContact(id) {
+    const contact = contacts.find(c => c.id === id);
+    document.getElementById("name").value = contact.name;
+    document.getElementById("phone").value = contact.phone;
+    document.getElementById("email").value = contact.email;
+    editId = id;
+}
+
+function deleteContact(id) {
+    contacts = contacts.filter(contact => contact.id !== id);
+    saveToStorage();
+    renderContacts();
+}
+
+function renderContacts() {
+    const list = document.getElementById("contactsList");
+    const searchText = document.getElementById("search").value.toLowerCase();
+
+    list.innerHTML = "";
+
+    contacts
+        .filter(contact =>
+            contact.name.toLowerCase().includes(searchText) ||
+            contact.phone.includes(searchText) ||
+            contact.email.toLowerCase().includes(searchText)
+        )
+        .forEach(contact => {
+            const div = document.createElement("div");
+            div.className = "contact";
+
+            div.innerHTML = `
+                <strong>${contact.name}</strong><br>
+                📞 ${contact.phone}<br>
+                📧 ${contact.email}
+                <div class="actions">
+                    <button class="edit-btn" onclick="editContact(${contact.id})">Edit</button>
+                    <button class="delete-btn" onclick="deleteContact(${contact.id})">Delete</button>
+                </div>
+            `;
+
+            list.appendChild(div);
+        });
+}
+
+renderContacts();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Shopping Cart</title>
+    <style>
+        body {
+            font-family: Arial;
+            padding: 20px
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>3. Build a shopping cart system</h1>
+
+    Price: ₹500
+    <input type="number" id="qty" value="1" onchange="calculate()">
+
+    <h3>Total: ₹<span id="total">500</span></h3>
+
+    <script>
+        function calculate() {
+            let q = document.getElementById("qty").value;
+            document.getElementById("total").innerText = q * 500;
+        }
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Sortable Table</title>
+    <style>
+        body {
+            font-family: Arial;
+            padding: 30px;
+            background: #f4f4f4;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        table {
+            width: 80%;
+            margin: auto;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th,
+        td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+
+        th {
+            cursor: pointer;
+            background: #007bff;
+            color: white;
+        }
+
+        th:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Sortable Table</h1>
+
+    <table id="myTable">
+        <thead>
+            <tr>
+                <th onclick="sortTable(0)">Name</th>
+                <th onclick="sortTable(1)">Age</th>
+                <th onclick="sortTable(2)">City</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Arun</td>
+                <td>22</td>
+                <td>Madurai</td>
+            </tr>
+            <tr>
+                <td>Priya</td>
+                <td>25</td>
+                <td>Chennai</td>
+            </tr>
+            <tr>
+                <td>Karthik</td>
+                <td>20</td>
+                <td>Coimbatore</td>
+            </tr>
+            <tr>
+                <td>Meena</td>
+                <td>23</td>
+                <td>Bangalore</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <script>
+        let sortDirection = true; // true = ascending, false = descending
+
+        function sortTable(columnIndex) {
+            const table = document.getElementById("myTable");
+            const tbody = table.querySelector("tbody");
+            const rows = Array.from(tbody.querySelectorAll("tr"));
+
+            rows.sort((a, b) => {
+                let cellA = a.children[columnIndex].innerText;
+                let cellB = b.children[columnIndex].innerText;
+
+                // Check if numeric
+                if (!isNaN(cellA) && !isNaN(cellB)) {
+                    cellA = Number(cellA);
+                    cellB = Number(cellB);
+                }
+
+                if (cellA > cellB) return sortDirection ? 1 : -1;
+                if (cellA < cellB) return sortDirection ? -1 : 1;
+                return 0;
+            });
+
+            sortDirection = !sortDirection;
+
+            rows.forEach(row => tbody.appendChild(row));
+        }
+    </script>
+
+</body>
+
+</html>

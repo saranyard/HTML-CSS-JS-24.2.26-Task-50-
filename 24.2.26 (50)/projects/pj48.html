@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PJ 48 - Poll System</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            width: 400px;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .option {
+            margin-bottom: 10px;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            background: #4f46e5;
+            color: white;
+            cursor: pointer;
+            border-radius: 6px;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: #4338ca;
+        }
+
+        .result {
+            margin-top: 15px;
+        }
+
+        .bar {
+            height: 20px;
+            background: #4f46e5;
+            margin-top: 5px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>48. Create a Poll System that Stores Votes in localStorage</h1>
+
+        <p><strong>Which frontend framework do you like?</strong></p>
+
+        <div class="option">
+            <input type="radio" name="vote" value="React"> React
+        </div>
+        <div class="option">
+            <input type="radio" name="vote" value="Vue"> Vue
+        </div>
+        <div class="option">
+            <input type="radio" name="vote" value="Angular"> Angular
+        </div>
+
+        <button onclick="submitVote()">Vote</button>
+        <button onclick="resetPoll()">Reset Poll</button>
+
+        <div class="result" id="results"></div>
+
+    </div>
+
+    <script>
+        let pollData = JSON.parse(localStorage.getItem("pollData")) || {
+            React: 0,
+            Vue: 0,
+            Angular: 0
+        };
+
+        function submitVote() {
+            const selected = document.querySelector('input[name="vote"]:checked');
+            if (!selected) {
+                alert("Please select an option");
+                return;
+            }
+
+            pollData[selected.value]++;
+            localStorage.setItem("pollData", JSON.stringify(pollData));
+            displayResults();
+        }
+
+        function displayResults() {
+            const total = pollData.React + pollData.Vue + pollData.Angular;
+            const resultDiv = document.getElementById("results");
+            resultDiv.innerHTML = "";
+
+            for (let key in pollData) {
+                const percent = total ? ((pollData[key] / total) * 100).toFixed(1) : 0;
+
+                resultDiv.innerHTML += `
+            <div>
+                ${key}: ${pollData[key]} votes (${percent}%)
+                <div class="bar" style="width:${percent}%"></div>
+            </div>
+        `;
+            }
+        }
+
+        function resetPoll() {
+            localStorage.removeItem("pollData");
+            pollData = { React: 0, Vue: 0, Angular: 0 };
+            displayResults();
+        }
+
+        displayResults();
+    </script>
+
+</body>
+
+</html>

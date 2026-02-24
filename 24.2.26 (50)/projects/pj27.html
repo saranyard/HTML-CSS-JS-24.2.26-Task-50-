@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PJ 27 - Multiple Modal System</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #1d2671, #c33764);
+            color: white;
+            text-align: center;
+        }
+
+        h1 {
+            margin-bottom: 30px;
+            font-size: 24px;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 10px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            background: white;
+            color: #333;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #f1f1f1;
+            transform: scale(1.05);
+        }
+
+        /* Modal Overlay */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        /* Modal Box */
+        .modal {
+            background: white;
+            color: #333;
+            padding: 25px;
+            border-radius: 10px;
+            width: 300px;
+            position: relative;
+            animation: slideDown 0.3s ease;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 8px;
+            right: 12px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-30px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>27. Build a Modal System that Supports Multiple Modals</h1>
+
+    <button data-modal="modal1">Open Modal 1</button>
+    <button data-modal="modal2">Open Modal 2</button>
+    <button data-modal="modal3">Open Modal 3</button>
+
+    <!-- Modal 1 -->
+    <div class="modal-overlay" id="modal1">
+        <div class="modal">
+            <span class="close-btn">&times;</span>
+            <h2>Modal 1</h2>
+            <p>This is the first modal window.</p>
+        </div>
+    </div>
+
+    <!-- Modal 2 -->
+    <div class="modal-overlay" id="modal2">
+        <div class="modal">
+            <span class="close-btn">&times;</span>
+            <h2>Modal 2</h2>
+            <p>This is the second modal window.</p>
+        </div>
+    </div>
+
+    <!-- Modal 3 -->
+    <div class="modal-overlay" id="modal3">
+        <div class="modal">
+            <span class="close-btn">&times;</span>
+            <h2>Modal 3</h2>
+            <p>This is the third modal window.</p>
+        </div>
+    </div>
+
+    <script>
+        const buttons = document.querySelectorAll("button[data-modal]");
+        const overlays = document.querySelectorAll(".modal-overlay");
+
+        buttons.forEach(button => {
+            button.addEventListener("click", () => {
+                const modalId = button.getAttribute("data-modal");
+                document.getElementById(modalId).style.display = "flex";
+            });
+        });
+
+        overlays.forEach(overlay => {
+            overlay.addEventListener("click", (e) => {
+                if (e.target.classList.contains("modal-overlay") ||
+                    e.target.classList.contains("close-btn")) {
+                    overlay.style.display = "none";
+                }
+            });
+        });
+    </script>
+
+</body>
+
+</html>

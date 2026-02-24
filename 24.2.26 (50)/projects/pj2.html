@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dynamic Form Builder</title>
+    <style>
+        body {
+            font-family: Arial;
+            padding: 30px;
+            background: #f4f4f4;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        .field {
+            display: flex;
+            margin-bottom: 10px;
+        }
+
+        .field input {
+            flex: 1;
+            padding: 8px;
+        }
+
+        .field button {
+            margin-left: 5px;
+            padding: 8px;
+            background: red;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .add-btn {
+            width: 100%;
+            padding: 10px;
+            background: green;
+            color: white;
+            border: none;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Dynamic Form Builder</h1>
+
+        <form id="form">
+            <div id="fields">
+                <div class="field">
+                    <input type="text" placeholder="Enter value" required>
+                    <button type="button" onclick="removeField(this)">X</button>
+                </div>
+            </div>
+
+            <button type="button" class="add-btn" onclick="addField()">Add Field</button>
+        </form>
+    </div>
+
+    <script>
+        function addField() {
+            const fields = document.getElementById("fields");
+
+            const div = document.createElement("div");
+            div.className = "field";
+
+            div.innerHTML = `
+                <input type="text" placeholder="Enter value" required>
+                <button type="button" onclick="removeField(this)">X</button>
+            `;
+
+            fields.appendChild(div);
+        }
+
+        function removeField(button) {
+            button.parentElement.remove();
+        }
+    </script>
+
+</body>
+</html>

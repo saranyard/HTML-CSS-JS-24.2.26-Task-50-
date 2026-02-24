@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PJ 39 - Dynamic Filter System</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #3a7bd5, #00d2ff);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: white;
+        }
+
+        .container {
+            width: 600px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        h1 {
+            font-size: 18px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 8px;
+            border-radius: 6px;
+            border: none;
+            margin-bottom: 10px;
+        }
+
+        .filters {
+            margin-bottom: 15px;
+        }
+
+        .filters label {
+            margin-right: 10px;
+            font-size: 14px;
+        }
+
+        .items {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 10px;
+        }
+
+        .item {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>39. Build a Dynamic Filter System Using Checkboxes + Search</h1>
+
+        <input type="text" id="searchInput" placeholder="Search products...">
+
+        <div class="filters">
+            <label><input type="checkbox" value="Electronics" class="category"> Electronics</label>
+            <label><input type="checkbox" value="Clothing" class="category"> Clothing</label>
+            <label><input type="checkbox" value="Books" class="category"> Books</label>
+        </div>
+
+        <div class="items" id="items">
+            <div class="item" data-name="Laptop" data-category="Electronics">Laptop</div>
+            <div class="item" data-name="Headphones" data-category="Electronics">Headphones</div>
+            <div class="item" data-name="T-Shirt" data-category="Clothing">T-Shirt</div>
+            <div class="item" data-name="Jeans" data-category="Clothing">Jeans</div>
+            <div class="item" data-name="JavaScript Book" data-category="Books">JavaScript Book</div>
+            <div class="item" data-name="Python Guide" data-category="Books">Python Guide</div>
+        </div>
+    </div>
+
+    <script>
+        const searchInput = document.getElementById("searchInput");
+        const categoryCheckboxes = document.querySelectorAll(".category");
+        const items = document.querySelectorAll(".item");
+
+        function filterItems() {
+            const searchText = searchInput.value.toLowerCase();
+            const selectedCategories = Array.from(categoryCheckboxes)
+                .filter(cb => cb.checked)
+                .map(cb => cb.value);
+
+            items.forEach(item => {
+                const name = item.dataset.name.toLowerCase();
+                const category = item.dataset.category;
+
+                const matchesSearch = name.includes(searchText);
+                const matchesCategory = selectedCategories.length === 0 || selectedCategories.includes(category);
+
+                if (matchesSearch && matchesCategory) {
+                    item.classList.remove("hidden");
+                } else {
+                    item.classList.add("hidden");
+                }
+            });
+        }
+
+        searchInput.addEventListener("input", filterItems);
+        categoryCheckboxes.forEach(cb => cb.addEventListener("change", filterItems));
+    </script>
+
+</body>
+
+</html>

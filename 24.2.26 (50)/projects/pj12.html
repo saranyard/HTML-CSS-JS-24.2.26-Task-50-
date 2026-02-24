@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Expense Tracker</title>
+    <style>
+        body {
+            font-family: Arial;
+            padding: 20px
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>12. Create a dynamic expense tracker with category-wise summary</h1>
+
+    <input id="amount" type="number" placeholder="Amount">
+    <input id="category" placeholder="Category">
+    <button onclick="addExpense()">Add</button>
+
+    <div id="list"></div>
+    <h3 id="summary"></h3>
+
+    <script>
+        let expenses = [];
+
+        function addExpense() {
+            let amt = parseFloat(amount.value);
+            let cat = category.value;
+            expenses.push({ amt, cat });
+            display();
+        }
+
+        function display() {
+            let total = 0;
+            let catTotal = {};
+            list.innerHTML = "";
+            expenses.forEach(e => {
+                total += e.amt;
+                catTotal[e.cat] = (catTotal[e.cat] || 0) + e.amt;
+                list.innerHTML += `<p>${e.cat}: ₹${e.amt}</p>`;
+            });
+            summary.innerText = "Total: ₹" + total + " | " + JSON.stringify(catTotal);
+        }
+    </script>
+
+</body>
+
+</html>

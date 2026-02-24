@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Dynamic Table</title>
+    <style>
+        body {
+            font-family: Arial;
+            padding: 20px
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%
+        }
+
+        th,
+        td {
+            border: 1px solid #ccc;
+            padding: 8px;
+            text-align: left
+        }
+
+        button {
+            margin: 5px
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>16. Create a dynamic table with pagination + search combined</h1>
+
+    <input id="search" placeholder="Search..." onkeyup="renderTable()">
+
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Age</th>
+            </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+    </table>
+
+    <div id="pagination"></div>
+
+    <script>
+        const data = [];
+        for (let i = 1; i <= 30; i++) {
+            data.push({ name: "User " + i, age: 20 + i });
+        }
+
+        let currentPage = 1;
+        const rowsPerPage = 5;
+
+        function renderTable() {
+            let keyword = search.value.toLowerCase();
+            let filtered = data.filter(d => d.name.toLowerCase().includes(keyword));
+
+            let start = (currentPage - 1) * rowsPerPage;
+            let paginated = filtered.slice(start, start + rowsPerPage);
+
+            tableBody.innerHTML = "";
+            paginated.forEach(d => {
+                tableBody.innerHTML += `<tr><td>${d.name}</td><td>${d.age}</td></tr>`;
+            });
+
+            renderPagination(filtered.length);
+        }
+
+        function renderPagination(total) {
+            let pages = Math.ceil(total / rowsPerPage);
+            pagination.innerHTML = "";
+            for (let i = 1; i <= pages; i++) {
+                pagination.innerHTML += `<button onclick="currentPage=${i};renderTable()">${i}</button>`;
+            }
+        }
+
+        renderTable();
+    </script>
+
+</body>
+
+</html>

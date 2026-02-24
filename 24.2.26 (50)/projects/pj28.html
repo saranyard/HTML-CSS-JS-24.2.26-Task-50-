@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PJ 28 - Tooltip System</title>
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #141e30, #243b55);
+            color: white;
+            text-align: center;
+        }
+
+        h1 {
+            margin-bottom: 40px;
+            font-size: 24px;
+        }
+
+        .tooltip-target {
+            margin: 15px;
+            padding: 10px 20px;
+            background: white;
+            color: #333;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .tooltip-target:hover {
+            transform: scale(1.05);
+        }
+
+        /* Tooltip Box */
+        .tooltip {
+            position: fixed;
+            padding: 6px 12px;
+            background: black;
+            color: white;
+            font-size: 14px;
+            border-radius: 4px;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.2s ease;
+            z-index: 1000;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>28. Create a Tooltip System Using Pure JavaScript</h1>
+
+    <div class="tooltip-target" data-tooltip="This is the first tooltip!">
+        Hover Me 1
+    </div>
+
+    <div class="tooltip-target" data-tooltip="Another helpful message here!">
+        Hover Me 2
+    </div>
+
+    <div class="tooltip-target" data-tooltip="Tooltip follows your mouse movement.">
+        Hover Me 3
+    </div>
+
+    <div id="tooltip" class="tooltip"></div>
+
+    <script>
+        const tooltip = document.getElementById("tooltip");
+        const targets = document.querySelectorAll(".tooltip-target");
+
+        targets.forEach(target => {
+            target.addEventListener("mouseenter", () => {
+                tooltip.textContent = target.getAttribute("data-tooltip");
+                tooltip.style.opacity = "1";
+            });
+
+            target.addEventListener("mousemove", (e) => {
+                tooltip.style.left = e.pageX + 15 + "px";
+                tooltip.style.top = e.pageY + 15 + "px";
+            });
+
+            target.addEventListener("mouseleave", () => {
+                tooltip.style.opacity = "0";
+            });
+        });
+    </script>
+
+</body>
+
+</html>

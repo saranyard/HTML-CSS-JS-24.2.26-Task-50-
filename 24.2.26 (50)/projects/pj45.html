@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PJ 45 - Pricing Calculator</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #43cea2, #185a9d);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            width: 400px;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .option {
+            margin-bottom: 15px;
+        }
+
+        select,
+        input[type="number"] {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        .total {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+            text-align: center;
+            background: #f1f5f9;
+            padding: 10px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>45. Build a Dynamic Pricing Calculator (Based on User Selections)</h1>
+
+        <div class="option">
+            <label>Choose Plan:</label>
+            <select id="plan">
+                <option value="10">Basic - ₹10/month</option>
+                <option value="20">Standard - ₹20/month</option>
+                <option value="30">Premium - ₹30/month</option>
+            </select>
+        </div>
+
+        <div class="option">
+            <label>Number of Users:</label>
+            <input type="number" id="users" value="1" min="1">
+        </div>
+
+        <div class="option">
+            <label>
+                <input type="checkbox" id="support"> Add Priority Support (+₹5)
+            </label>
+        </div>
+
+        <div class="total">
+            Total: ₹ <span id="total">10</span>
+        </div>
+
+    </div>
+
+    <script>
+        const plan = document.getElementById("plan");
+        const users = document.getElementById("users");
+        const support = document.getElementById("support");
+        const totalEl = document.getElementById("total");
+
+        function calculate() {
+            let base = parseInt(plan.value);
+            let userCount = parseInt(users.value);
+            let total = base * userCount;
+
+            if (support.checked) {
+                total += 5;
+            }
+
+            totalEl.textContent = total;
+        }
+
+        plan.addEventListener("change", calculate);
+        users.addEventListener("input", calculate);
+        support.addEventListener("change", calculate);
+
+        calculate();
+    </script>
+
+</body>
+
+</html>

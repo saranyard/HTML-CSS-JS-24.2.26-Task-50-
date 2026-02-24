@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PJ 26 - Typewriter Animation</title>
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            font-family: Arial, sans-serif;
+            color: white;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 26px;
+            margin-bottom: 40px;
+        }
+
+        #typewriter {
+            font-size: 42px;
+            font-weight: bold;
+            border-right: 3px solid #00ffcc;
+            white-space: nowrap;
+            overflow: hidden;
+            padding-right: 6px;
+            animation: blink 0.8s infinite;
+        }
+
+        @keyframes blink {
+            0% {
+                border-color: transparent;
+            }
+
+            50% {
+                border-color: #00ffcc;
+            }
+
+            100% {
+                border-color: transparent;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>26. Create a Typewriter Animation with Dynamic Text Array</h1>
+
+    <div id="typewriter"></div>
+
+    <script>
+        const words = [
+            "Frontend Developer",
+            "JavaScript Programmer",
+            "Creative Designer",
+            "Problem Solver",
+            "Full Stack Learner"
+        ];
+
+        let wordIndex = 0;
+        let charIndex = 0;
+        let deleting = false;
+
+        const typingSpeed = 100;
+        const deletingSpeed = 50;
+        const pauseTime = 1500;
+
+        const textElement = document.getElementById("typewriter");
+
+        function typeEffect() {
+            const currentWord = words[wordIndex];
+
+            if (!deleting) {
+                textElement.textContent = currentWord.substring(0, charIndex + 1);
+                charIndex++;
+
+                if (charIndex === currentWord.length) {
+                    setTimeout(() => deleting = true, pauseTime);
+                }
+            } else {
+                textElement.textContent = currentWord.substring(0, charIndex - 1);
+                charIndex--;
+
+                if (charIndex === 0) {
+                    deleting = false;
+                    wordIndex = (wordIndex + 1) % words.length;
+                }
+            }
+
+            setTimeout(typeEffect, deleting ? deletingSpeed : typingSpeed);
+        }
+
+        typeEffect();
+    </script>
+
+</body>
+
+</html>

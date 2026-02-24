@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PJ 40 - Step Progress Bar</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: white;
+        }
+
+        .container {
+            width: 400px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 25px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        h1 {
+            font-size: 18px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        .progress-container::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 0;
+            height: 4px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-50%);
+            z-index: 0;
+        }
+
+        .progress {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            height: 4px;
+            background: #00ffcc;
+            transform: translateY(-50%);
+            z-index: 1;
+            width: 0%;
+            transition: 0.4s ease;
+        }
+
+        .circle {
+            width: 25px;
+            height: 25px;
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2;
+            font-size: 12px;
+        }
+
+        .circle.active {
+            background: #00ffcc;
+            color: black;
+        }
+
+        /* Form Steps */
+        .step {
+            display: none;
+        }
+
+        .step.active {
+            display: block;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 15px;
+            border-radius: 6px;
+            border: none;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        button {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn {
+            background: #00ffcc;
+            color: black;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>40. Step Progress Bar Multi-Step Form</h1>
+
+        <!-- Progress Bar -->
+        <div class="progress-container">
+            <div class="progress" id="progress"></div>
+            <div class="circle active">1</div>
+            <div class="circle">2</div>
+            <div class="circle">3</div>
+        </div>
+
+        <!-- Form -->
+        <form id="form">
+
+            <div class="step active">
+                <input type="text" placeholder="First Name" required>
+            </div>
+
+            <div class="step">
+                <input type="email" placeholder="Email Address" required>
+            </div>
+
+            <div class="step">
+                <input type="password" placeholder="Password" required>
+            </div>
+
+            <div class="buttons">
+                <button type="button" id="prev" disabled>Previous</button>
+                <button type="button" id="next" class="btn">Next</button>
+            </div>
+
+        </form>
+    </div>
+
+    <script>
+        const progress = document.getElementById("progress");
+        const circles = document.querySelectorAll(".circle");
+        const steps = document.querySelectorAll(".step");
+        const nextBtn = document.getElementById("next");
+        const prevBtn = document.getElementById("prev");
+
+        let currentStep = 0;
+
+        nextBtn.addEventListener("click", () => {
+            if (!validateStep()) return;
+
+            currentStep++;
+            if (currentStep >= steps.length) currentStep = steps.length - 1;
+            updateForm();
+        });
+
+        prevBtn.addEventListener("click", () => {
+            currentStep--;
+            if (currentStep < 0) currentStep = 0;
+            updateForm();
+        });
+
+        function updateForm() {
+            steps.forEach((step, index) => {
+                step.classList.toggle("active", index === currentStep);
+            });
+
+            circles.forEach((circle, index) => {
+                circle.classList.toggle("active", index <= currentStep);
+            });
+
+            const progressPercent = (currentStep / (circles.length - 1)) * 100;
+            progress.style.width = progressPercent + "%";
+
+            prevBtn.disabled = currentStep === 0;
+            nextBtn.textContent = currentStep === steps.length - 1 ? "Submit" : "Next";
+
+            if (currentStep === steps.length - 1 && nextBtn.textContent === "Submit") {
+                nextBtn.addEventListener("click", () => {
+                    alert("Form Submitted Successfully!");
+                }, { once: true });
+            }
+        }
+
+        function validateStep() {
+            const inputs = steps[currentStep].querySelectorAll("input");
+            for (let input of inputs) {
+                if (!input.value.trim()) {
+                    alert("Please fill all fields.");
+                    return false;
+                }
+            }
+            return true;
+        }
+    </script>
+
+</body>
+
+</html>

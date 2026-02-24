@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Password Manager</title>
+    <style>
+        body {
+            font-family: Arial;
+            padding: 20px
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>17. Build a password manager UI (store encrypted text locally)</h1>
+
+    <input id="site" placeholder="Website">
+    <input id="password" placeholder="Password">
+    <button onclick="save()">Save</button>
+
+    <div id="list"></div>
+
+    <script>
+        function encrypt(text) {
+            return btoa(text); // simple base64 encoding
+        }
+
+        function decrypt(text) {
+            return atob(text);
+        }
+
+        function save() {
+            let siteVal = site.value;
+            let passVal = encrypt(password.value);
+            localStorage.setItem(siteVal, passVal);
+            display();
+        }
+
+        function display() {
+            list.innerHTML = "";
+            for (let i = 0; i < localStorage.length; i++) {
+                let key = localStorage.key(i);
+                let value = decrypt(localStorage.getItem(key));
+                list.innerHTML += `<p>${key}: ${value}</p>`;
+            }
+        }
+
+        display();
+    </script>
+
+</body>
+
+</html>

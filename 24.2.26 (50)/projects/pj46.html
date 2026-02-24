@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PJ 46 - Leaderboard</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #ff758c, #ff7eb3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            width: 450px;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        input {
+            padding: 8px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            margin-right: 5px;
+        }
+
+        button {
+            padding: 8px 12px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            background: #333;
+            color: white;
+        }
+
+        table {
+            width: 100%;
+            margin-top: 20px;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            padding: 8px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>46. Create a Leaderboard Ranking System (Sort by Score)</h1>
+
+        <div>
+            <input type="text" id="name" placeholder="Player Name">
+            <input type="number" id="score" placeholder="Score">
+            <button onclick="addPlayer()">Add</button>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Rank</th>
+                    <th>Name</th>
+                    <th onclick="sortByScore()">Score ⬍</th>
+                </tr>
+            </thead>
+            <tbody id="leaderboard"></tbody>
+        </table>
+
+    </div>
+
+    <script>
+        let players = [];
+
+        function addPlayer() {
+            const name = document.getElementById("name").value.trim();
+            const score = parseInt(document.getElementById("score").value);
+
+            if (!name || isNaN(score)) {
+                alert("Enter valid name and score");
+                return;
+            }
+
+            players.push({ name, score });
+            document.getElementById("name").value = "";
+            document.getElementById("score").value = "";
+            render();
+        }
+
+        function render() {
+            const tbody = document.getElementById("leaderboard");
+            tbody.innerHTML = "";
+
+            players.forEach((player, index) => {
+                const row = `
+            <tr>
+                <td>${index + 1}</td>
+                <td>${player.name}</td>
+                <td>${player.score}</td>
+            </tr>
+        `;
+                tbody.innerHTML += row;
+            });
+        }
+
+        function sortByScore() {
+            players.sort((a, b) => b.score - a.score);
+            render();
+        }
+    </script>
+
+</body>
+
+</html>

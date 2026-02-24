@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Breadcrumb</title>
+    <style>
+        button {
+            margin: 5px
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>10. Create a dynamic breadcrumb generator</h1>
+
+    <button onclick="add('Home')">Home</button>
+    <button onclick="add('Products')">Products</button>
+    <button onclick="add('Details')">Details</button>
+
+    <p id="breadcrumb"></p>
+
+    <script>
+        let crumbs = [];
+        function add(name) {
+            crumbs.push(name);
+            breadcrumb.innerText = crumbs.join(" > ");
+        }
+    </script>
+
+</body>
+
+</html>

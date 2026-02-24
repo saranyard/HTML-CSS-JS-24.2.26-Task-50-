@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Result Calculator</title>
+    <style>
+        body {
+            font-family: Arial;
+            padding: 20px
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>13. Build a student result calculator</h1>
+
+    <input id="m1" type="number" placeholder="Mark 1">
+    <input id="m2" type="number" placeholder="Mark 2">
+    <input id="m3" type="number" placeholder="Mark 3">
+    <button onclick="calculate()">Calculate</button>
+
+    <h3 id="result"></h3>
+
+    <script>
+        function calculate() {
+            let a = +m1.value, b = +m2.value, c = +m3.value;
+            let avg = (a + b + c) / 3;
+            let grade = "F";
+
+            if (avg >= 90) grade = "A";
+            else if (avg >= 75) grade = "B";
+            else if (avg >= 50) grade = "C";
+
+            let status = avg >= 50 ? "Pass" : "Fail";
+            result.innerText = `Average: ${avg.toFixed(2)} | Grade: ${grade} | ${status}`;
+        }
+    </script>
+
+</body>
+
+</html>

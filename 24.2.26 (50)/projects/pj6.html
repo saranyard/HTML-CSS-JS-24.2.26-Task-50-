@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Dynamic Sidebar</title>
+    <style>
+        body {
+            font-family: Arial;
+            display: flex
+        }
+
+        #sidebar {
+            width: 200px;
+            background: #222;
+            color: white;
+            padding: 20px
+        }
+
+        #sidebar li {
+            list-style: none;
+            margin: 10px 0;
+            cursor: pointer
+        }
+
+        #content {
+            padding: 20px
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>6. Create a dynamic sidebar menu from a JavaScript array</h1>
+
+    <ul id="sidebar"></ul>
+    <div id="content">Select a menu item</div>
+
+    <script>
+        const menu = ["Dashboard", "Profile", "Settings", "Logout"];
+        const sidebar = document.getElementById("sidebar");
+        menu.forEach(item => {
+            let li = document.createElement("li");
+            li.innerText = item;
+            li.onclick = () => content.innerText = item + " Page";
+            sidebar.appendChild(li);
+        });
+    </script>
+
+</body>
+
+</html>

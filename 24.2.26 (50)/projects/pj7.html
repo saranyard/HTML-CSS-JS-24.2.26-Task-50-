@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Nested Comments</title>
+    <style>
+        body {
+            font-family: Arial;
+            padding: 20px
+        }
+
+        .comment {
+            margin-left: 20px
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>7. Build a comment system with nested replies</h1>
+
+    <input id="commentInput">
+    <button onclick="addComment()">Add Comment</button>
+    <ul id="comments"></ul>
+
+    <script>
+        function addComment(parent = null) {
+            let text = document.getElementById("commentInput").value;
+            let li = document.createElement("li");
+            li.innerHTML = text + " <button onclick='reply(this)'>Reply</button>";
+            if (parent) parent.appendChild(li);
+            else comments.appendChild(li);
+        }
+
+        function reply(btn) {
+            let ul = document.createElement("ul");
+            btn.parentElement.appendChild(ul);
+            let replyText = prompt("Enter reply");
+            let li = document.createElement("li");
+            li.innerText = replyText;
+            ul.appendChild(li);
+        }
+    </script>
+
+</body>
+
+</html>

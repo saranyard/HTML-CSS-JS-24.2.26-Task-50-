@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Skill Progress Animation</title>
+    <style>
+        body {
+            font-family: Arial;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Spacer section (to test scroll) */
+        .spacer {
+            height: 100vh;
+            background: #f4f4f4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .skills-section {
+            padding: 50px;
+            background: #fff;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .skill {
+            margin-bottom: 25px;
+        }
+
+        .skill-title {
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .progress-bar {
+            background: #ddd;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .progress {
+            height: 20px;
+            width: 0;
+            background: #007bff;
+            border-radius: 20px;
+            transition: width 2s ease;
+            text-align: right;
+            color: white;
+            font-size: 12px;
+            padding-right: 5px;
+            box-sizing: border-box;
+        }
+    </style>
+</head>
+<body>
+
+<div class="spacer">
+    Scroll Down 👇
+</div>
+
+<section class="skills-section" id="skills">
+    <h1>My Skills</h1>
+
+    <div class="skill">
+        <div class="skill-title">HTML</div>
+        <div class="progress-bar">
+            <div class="progress" data-percent="90">90%</div>
+        </div>
+    </div>
+
+    <div class="skill">
+        <div class="skill-title">CSS</div>
+        <div class="progress-bar">
+            <div class="progress" data-percent="80">80%</div>
+        </div>
+    </div>
+
+    <div class="skill">
+        <div class="skill-title">JavaScript</div>
+        <div class="progress-bar">
+            <div class="progress" data-percent="85">85%</div>
+        </div>
+    </div>
+
+    <div class="skill">
+        <div class="skill-title">React</div>
+        <div class="progress-bar">
+            <div class="progress" data-percent="75">75%</div>
+        </div>
+    </div>
+
+</section>
+
+<script>
+const skillsSection = document.getElementById("skills");
+const progressBars = document.querySelectorAll(".progress");
+
+let animated = false;
+
+function animateSkills() {
+    const sectionTop = skillsSection.getBoundingClientRect().top;
+    const windowHeight = window.innerHeight;
+
+    if (sectionTop < windowHeight - 100 && !animated) {
+        progressBars.forEach(bar => {
+            const percent = bar.getAttribute("data-percent");
+            bar.style.width = percent + "%";
+        });
+        animated = true;
+    }
+}
+
+window.addEventListener("scroll", animateSkills);
+</script>
+
+</body>
+</html>
